@@ -23,5 +23,14 @@ resource "aws_dax_cluster" "dax_clusters" {
       enabled = server_side_encryption.value.enabled
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 

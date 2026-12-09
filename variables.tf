@@ -20,6 +20,10 @@ Optional:
     - tags_all
     - server_side_encryption (block):
         - enabled (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -40,6 +44,11 @@ EOT
     tags_all                         = optional(map(string))
     server_side_encryption = optional(object({
       enabled = optional(bool)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
   }))
   # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
